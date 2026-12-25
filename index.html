@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>海螵蛸治疗多囊卵巢综合征知识图谱</title>
+<meta name="description" content="海螵蛸 — 活性短肽 — 靶点 动态相互作用网络" />
+<link rel="icon" href="/assets/haipiaoxiao.svg" />
+  <script type="module" crossorigin src="/assets/index-Dw_XYWvD.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DSToqy07.css">
+</head>
+<body>
+
+<!-- 宣纸 / 水墨底纹 -->
+<div class="paper" aria-hidden="true">
+  <div class="paper__grain"></div>
+  <div class="paper__wash"></div>
+  <div class="paper__fiber"></div>
+</div>
+
+<!-- 古典双线边框 -->
+<div class="frame" aria-hidden="true"></div>
+
+<div class="app">
+
+  <!-- ================= 页眉 ================= -->
+  <header class="masthead">
+    <div class="masthead__seal" title="海螵蛸">
+      <span>海</span><span>螵</span><span>蛸</span>
+    </div>
+
+    <div class="masthead__titles">
+      <h1>海螵蛸治疗多囊卵巢综合征知识图谱</h1>
+      <p class="masthead__sub">药物 — 活性短肽 — 人类靶点 动态相互作用网络</p>
+      <div class="masthead__rule" aria-hidden="true"><i></i><b>❖</b><i></i></div>
+    </div>
+
+    <div class="masthead__meta">
+      <div class="stat"><b id="stat-peptides">—</b><span>活性短肽</span></div>
+      <div class="stat"><b id="stat-targets">—</b><span>人类靶点</span></div>
+      <div class="stat"><b id="stat-edges">—</b><span>相互作用边</span></div>
+    </div>
+  </header>
+
+  <!-- ================= 主体 ================= -->
+  <main class="stage">
+
+    <!-- ---------- 知识网络 ---------- -->
+    <section class="graph" id="graph-wrap">
+      <canvas id="graph" aria-label="海螵蛸相互作用网络画布"></canvas>
+
+      <!-- 视角工具 -->
+      <div class="tools">
+        <button class="tool" id="btn-reset" title="恢复为仅显示海螵蛸中心节点">重置图谱</button>
+        <button class="tool" id="btn-fit" title="缩放至适应全部节点">适应画布</button>
+        <button class="tool" id="btn-collapse" title="清除节点高亮">清除高亮</button>
+        <button class="tool" id="btn-demo" title="自动演示高亮效果">演示高亮</button>
+      </div>
+
+      <!-- 短肽检索 -->
+      <div class="search">
+        <input id="search" type="search" placeholder="检索短肽序列" autocomplete="off" spellcheck="false" />
+        <button id="btn-search" title="定位">定位</button>
+        <ul class="search__suggest" id="suggest" hidden></ul>
+      </div>
+
+      <!-- 图例 -->
+      <div class="legend" id="legend">
+        <div class="legend__row"><i class="dot dot--center"></i>药物 · 海螵蛸</div>
+        <div class="legend__row"><i class="dot dot--peptide"></i>活性短肽</div>
+        <div class="legend__row"><i class="dot dot--target"></i>人类靶点</div>
+        <div class="legend__hint">点击任一节点，点亮与它相连的节点 · 仅保留 score &gt; 0.5</div>
+      </div>
+
+      <!-- 面包屑 -->
+      <nav class="crumbs" id="crumbs" aria-label="探索路径"></nav>
+
+      <!-- 引导提示 -->
+      <div class="coach" id="coach">
+        <div class="coach__inner">
+          <span class="coach__pulse"></span>
+          点击任一节点，点亮与它相连的节点
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 右侧信息面板 ---------- -->
+    <aside class="panel" id="panel" aria-live="polite">
+      <div class="panel__head">
+        <h2>当前节点信息</h2>
+        <span class="panel__orn" aria-hidden="true">卷</span>
+      </div>
+      <div class="panel__body" id="panel-body"></div>
+    </aside>
+
+  </main>
+
+  <!-- ================= 页脚 ================= -->
+  <footer class="hintbar">
+    <span class="hint">点击任一节点点亮相连节点</span>
+    <span class="sep">·</span>
+    <span class="hint">右侧面板双击节点 → 3D 对接</span>
+    <span class="sep">·</span>
+    <span class="hint">仅显示 interaction score &gt; 0.5</span>
+    <span class="hintbar__spacer"></span>
+    <span class="hintbar__src" id="src-note"></span>
+  </footer>
+
+</div>
+
+<!-- ================= 3D 对接复合物弹窗 ================= -->
+<div class="modal" id="docking-modal" hidden>
+  <div class="modal__scrim" data-docking-close></div>
+  <div class="modal__box" id="docking-box">
+    <header class="modal__head">
+      <h2 id="docking-title">短肽 – 靶点 对接复合物</h2>
+      <div class="modal__actions">
+        <button class="btn" id="docking-reset">重置视角</button>
+        <button class="btn" id="docking-full">全屏</button>
+        <button class="modal__x" id="docking-close" aria-label="关闭">×</button>
+      </div>
+    </header>
+    <div class="modal__stage" id="docking-stage">
+      <div class="modal__viewer" id="docking-viewer"></div>
+      <div class="modal__legend" id="docking-legend"></div>
+      <div class="modal__loading" id="docking-loading" hidden></div>
+    </div>
+    <div class="modal__meta" id="docking-meta"></div>
+  </div>
+</div>
+
+</body>
+</html>

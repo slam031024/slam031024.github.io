@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  海螵蛸（Sepiae Endoconcha）图形标识
+  玉牌圆盘 + 内壳（cuttlebone）线描 + 生长纹
+  纯手绘矢量，无外部依赖，可在 Canvas 中直接 drawImage
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="海螵蛸">
+  <defs>
+    <!-- 玉牌底色：牙白到淡青玉 -->
+    <radialGradient id="jadeGrad" cx="38%" cy="30%" r="78%">
+      <stop offset="0%"   stop-color="#fffdf6"/>
+      <stop offset="42%"  stop-color="#f6efdd"/>
+      <stop offset="76%"  stop-color="#eae0c8"/>
+      <stop offset="100%" stop-color="#d9caa9"/>
+    </radialGradient>
+
+    <!-- 内壳表面明暗 -->
+    <linearGradient id="shellGrad" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%"   stop-color="#fffdf3"/>
+      <stop offset="38%"  stop-color="#f4ecd8"/>
+      <stop offset="72%"  stop-color="#e6d9bc"/>
+      <stop offset="100%" stop-color="#cdbb98"/>
+    </linearGradient>
+
+    <!-- 金圈 -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#d8b978"/>
+      <stop offset="30%"  stop-color="#b08d57"/>
+      <stop offset="62%"  stop-color="#8a6a3c"/>
+      <stop offset="100%" stop-color="#c7a765"/>
+    </linearGradient>
+
+    <!-- 内壳生长纹：横向波形细线 -->
+    <pattern id="striae" width="12" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
+      <path d="M0,5.4 Q3,3.2 6,5.4 T12,5.4" fill="none" stroke="#9b8a6f" stroke-width="0.65" opacity="0.5"/>
+      <path d="M0,2.1 Q3,-0.1 6,2.1 T12,2.1" fill="none" stroke="#b3a488" stroke-width="0.5" opacity="0.38"/>
+    </pattern>
+
+    <!-- 内壳轮廓，同时用于裁剪 -->
+    <path id="shellPath" d="M110,30
+      C139,30 160,54 165,88
+      C170,124 148,162 110,186
+      C72,162 50,124 55,88
+      C60,54 81,30 110,30 Z"/>
+    <clipPath id="shellClip"><use href="#shellPath"/></clipPath>
+
+    <!-- 内壳内部柔光 -->
+    <radialGradient id="shellGloss" cx="34%" cy="26%" r="62%">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="55%"  stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#8d7a5c" stop-opacity="0.20"/>
+    </radialGradient>
+
+    <filter id="softShadow" x="-30%" y="-30%" width="170%" height="170%">
+      <feDropShadow dx="0" dy="2.4" stdDeviation="3.2" flood-color="#4a3a24" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- ===== 玉牌外盘 ===== -->
+  <circle cx="110" cy="110" r="104" fill="url(#jadeGrad)"/>
+  <circle cx="110" cy="110" r="104" fill="none" stroke="url(#goldGrad)" stroke-width="3.2"/>
+  <circle cx="110" cy="110" r="96"  fill="none" stroke="url(#goldGrad)" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="110" cy="110" r="90"  fill="none" stroke="#8a6a3c" stroke-width="0.6" opacity="0.35"/>
+
+  <!-- 盘面四角云雷纹示意 -->
+  <g stroke="#8a6a3c" stroke-width="0.9" fill="none" opacity="0.34">
+    <path d="M28,44 h14 v14 h-9"/>
+    <path d="M192,44 h-14 v14 h9"/>
+    <path d="M28,176 h14 v-14 h-9"/>
+    <path d="M192,176 h-14 v-14 h9"/>
+  </g>
+
+  <!-- ===== 海螵蛸内壳 ===== -->
+  <g filter="url(#softShadow)">
+    <use href="#shellPath" fill="url(#shellGrad)"/>
+    <g clip-path="url(#shellClip)">
+      <!-- 生长纹 -->
+      <rect x="40" y="20" width="140" height="176" fill="url(#striae)"/>
+      <!-- 中轴隆起 -->
+      <path d="M110,32 C118,74 118,142 110,184 C102,142 102,74 110,32 Z"
+            fill="#ffffff" opacity="0.30"/>
+      <path d="M110,32 C116,74 116,142 110,184" fill="none" stroke="#a8926c" stroke-width="0.9" opacity="0.45"/>
+      <!-- 两侧渐隐 -->
+      <path d="M55,88 C60,54 81,30 110,30 C104,60 100,110 110,186 C88,164 62,124 55,88 Z"
+            fill="#8d7a5c" opacity="0.10"/>
+      <rect x="40" y="20" width="140" height="176" fill="url(#shellGloss)"/>
+      <!-- 底部针尖 -->
+      <path d="M104,172 L110,190 L116,172 Z" fill="#b9a684" opacity="0.55"/>
+    </g>
+    <use href="#shellPath" fill="none" stroke="#6f6047" stroke-width="1.6" opacity="0.9"/>
+    <!-- 上缘脊线 -->
+    <path d="M70,44 C88,34 132,34 150,44" fill="none" stroke="#7d6c50" stroke-width="1.1" opacity="0.65"/>
+  </g>
+
+  <!-- 朱砂小印 -->
+  <g opacity="0.9">
+    <rect x="150" y="146" width="30" height="30" rx="3" fill="#9e2b25"/>
+    <text x="165" y="160" text-anchor="middle" font-family="STKaiti,KaiTi,serif"
+          font-size="12" fill="#f7f2e4">海</text>
+    <text x="165" y="172" text-anchor="middle" font-family="STKaiti,KaiTi,serif"
+          font-size="12" fill="#f7f2e4">螵</text>
+  </g>
+</svg>
